@@ -1,13 +1,13 @@
 # Required
 
-Tested on Ubuntu 12.04 and 14.04
-Tested on ROS Groovy and ROS Indigo
+- Tested on Ubuntu 12.04 and 14.04
+- Tested on ROS Groovy and ROS Indigo
 
 # Dependencies
 
-Pytables
-HDF5
-Numpy
+- Pytables
+- HDF5
+- Numpy
 
 # Install
 
