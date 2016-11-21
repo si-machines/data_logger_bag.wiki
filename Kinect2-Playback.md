@@ -39,45 +39,45 @@ For more details see the basic tutorial
 The basic tutorial covers this pretty well, however, it calls the launch files specific to openni and is not off the bat compatible with `iai_kinect2`. For more details on the components necessary (sim flags, etc.) please see the original tutorial. Below is the raw roslaunch file that is necessary to playback the recorded bag file assuming the topics listed above in this tutorial
 
     <?xml version="1.0"?>
-        <launch>
-          <!-- Setup simulation time to use for rosbag -->
-          <param name="use_sim_time" value="true"/>
+    <launch>
+        <!-- Setup simulation time to use for rosbag -->
+        <param name="use_sim_time" value="true"/>
 
-          <!-- Load the robot description file onto rosparam -->
-          <param name="robot_description" command="$(find xacro)/xacro.py '$(find vector_description)/urdf/vector.urdf.xacro'" />
+        <!-- Load the robot description file onto rosparam -->
+        <param name="robot_description" command="$(find xacro)/xacro.py '$(find vector_description)/urdf/vector.urdf.xacro'" />
 
-          <!-- Start the robot state publisher -->
-          <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher">
-            <param name="publish_frequency" type="double" value="100.0" />
-            <param name="tf_prefix" type="string" value="" />
-          </node>
+        <!-- Start the robot state publisher -->
+        <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher">
+          <param name="publish_frequency" type="double" value="100.0" />
+          <param name="tf_prefix" type="string" value="" />
+        </node>
 
-          <!-- Pulled from iai_kinect2 kinect2_bridge -->
-          <arg name="base_name"         default="kinect"/>
-          <arg name="queue_size"        default="5"/>
-          <arg name="machine"           default="localhost"/>
-          <arg name="nodelet_manager"   default="$(arg base_name)"/>
-          <arg name="start_manager"     default="true"/>
-          <arg name="use_machine"       default="true"/>
-          <arg name="respawn"           default="true"/>
+        <!-- Pulled from iai_kinect2 kinect2_bridge -->
+        <arg name="base_name"         default="kinect"/>
+        <arg name="queue_size"        default="5"/>
+        <arg name="machine"           default="localhost"/>
+        <arg name="nodelet_manager"   default="$(arg base_name)"/>
+        <arg name="start_manager"     default="true"/>
+        <arg name="use_machine"       default="true"/>
+        <arg name="respawn"           default="true"/>
 
-          <!-- Start nodelet manager -->
-          <machine name="localhost" address="localhost" if="$(arg use_machine)"/>
-          <node pkg="nodelet" type="nodelet" name="$(arg nodelet_manager)" args="manager"
-        	if="$(arg start_manager)" machine="$(arg machine)" output="screen"/>
+        <!-- Start nodelet manager -->
+        <machine name="localhost" address="localhost" if="$(arg use_machine)"/>
+        <node pkg="nodelet" type="nodelet" name="$(arg nodelet_manager)" args="manager"
+           if="$(arg start_manager)" machine="$(arg machine)" output="screen"/>
+  
+        <!-- Generate qhd point cloud (960 x 540) -->
+        <node pkg="nodelet" type="nodelet" name="$(arg base_name)_points_xyzrgb_qhd" machine="$(arg machine)"
+           args="load depth_image_proc/point_cloud_xyzrgb $(arg nodelet_manager)" respawn="$(arg respawn)">
+          <remap from="rgb/camera_info"             to="$(arg base_name)/qhd/camera_info"/>
+          <remap from="rgb/image_rect_color"        to="$(arg base_name)/qhd/image_color_rect"/>
+          <remap from="depth_registered/image_rect" to="$(arg base_name)/qhd/image_depth_rect"/>
+          <remap from="depth_registered/points"     to="$(arg base_name)/qhd/points"/>
+          <param name="queue_size" type="int" value="$(arg queue_size)"/>
+        </node>
 
-          <!-- Generate qhd point cloud (960 x 540) -->
-          <node pkg="nodelet" type="nodelet" name="$(arg base_name)_points_xyzrgb_qhd" machine="$(arg machine)"
-        	args="load depth_image_proc/point_cloud_xyzrgb $(arg nodelet_manager)" respawn="$(arg respawn)">
-            <remap from="rgb/camera_info"             to="$(arg base_name)/qhd/camera_info"/>
-            <remap from="rgb/image_rect_color"        to="$(arg base_name)/qhd/image_color_rect"/>
-            <remap from="depth_registered/image_rect" to="$(arg base_name)/qhd/image_depth_rect"/>
-            <remap from="depth_registered/points"     to="$(arg base_name)/qhd/points"/>
-            <param name="queue_size" type="int" value="$(arg queue_size)"/>
-          </node>
+        <!-- Republish the compressed images out -->
+        <node name="republish_color" type="republish" pkg="image_transport" output="screen" args="compressed in:=/kinect/qhd/image_color_rect raw out:=/kinect/qhd/image_color_rect" />
+        <node name="republish_depth" type="republish" pkg="image_transport" output="screen" args="compressed in:=/kinect/qhd/image_depth_rect raw out:=/kinect/qhd/image_depth_rect" />
 
-          <!-- Republish the compressed images out -->
-          <node name="republish_color" type="republish" pkg="image_transport" output="screen" args="compressed in:=/kinect/qhd/image_color_rect raw out:=/kinect/qhd/image_color_rect" />
-          <node name="republish_depth" type="republish" pkg="image_transport" output="screen" args="compressed in:=/kinect/qhd/image_depth_rect raw out:=/kinect/qhd/image_depth_rect" />
-
-        </launch>
+    </launch>
