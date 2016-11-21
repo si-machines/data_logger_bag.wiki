@@ -12,7 +12,7 @@ The main differences between the previous tutorial and the kinect v2 using the `
 # Recording
 As the prior [tutorial](http://wiki.ros.org/openni_launch/Tutorials/BagRecordingPlayback) indicates, recording the actual point cloud is extremely inefficient. It is currently not possible to record the raw point cloud at the full speed (30Hz) due to disk write speeds. As a result we record the depth map and information about the camera and regenerate the point clouds using this data.
 
-For the kinect v2, there are several different point clouds that are published. Details can be found in the `iai_kinect2` wiki [page](https://github.com/code-iai/iai_kinect2/tree/master/kinect2_bridge). `iai_kinect2` publishes out three different point clouds (hd, sd, and qhd). For this tutorial, we'll just cover using qhd data. Recording/playing back data for hd and sd are identical (just add more topics)
+For the kinect v2, there are several different point clouds that are published. Details can be found in the `iai_kinect2` wiki [page](https://github.com/code-iai/iai_kinect2/tree/master/kinect2_bridge). `iai_kinect2` publishes out three different point clouds (hd, sd, and qhd). For this tutorial, we'll just cover using qhd data. Recording/playing back data for hd and sd are identical (just add more topics and nodelets)
 
 ## Data compression
 In order for `depth_image_proc` to generate point clouds, we will need the uncompressed data. However, using the compressed topics saves significant amounts of space. From some very quick tests, the difference between compressed and uncompressed for 30 seconds of data results in 2gb vs. 300mb of data. Below, this tutorial will describe how to uncompress the data for playback.
