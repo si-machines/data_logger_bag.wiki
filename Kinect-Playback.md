@@ -53,7 +53,7 @@ The basic tutorial covers this pretty well, however, it calls the launch files s
           </node>
 
           <!-- Pulled from iai_kinect2 kinect2_bridge -->
-          <arg name="base_name"         default="kinect2"/>
+          <arg name="base_name"         default="kinect"/>
           <arg name="queue_size"        default="5"/>
           <arg name="machine"           default="localhost"/>
           <arg name="nodelet_manager"   default="$(arg base_name)"/>
