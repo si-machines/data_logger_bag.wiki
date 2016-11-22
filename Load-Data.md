@@ -3,6 +3,13 @@ The basic utilities that this tutorial references tries to take an hdf5 file and
 
 Warning: the functions if not called properly will try to load the entire hdf5 file into memory. If you are dealing with an extremely large file, this could take up your entire computer's RAM.
 
+# Using the functions
+The main way to use this utility would be through importing the `load_data` function. The command you will want to do is:
+
+`from data_logger_bag.load_h5_dataset import load_data`
+
+You can also call `python load_h5_dataset.py <Path to h5 file>` to see an example of the data being loaded. Warning - this will load the **entire** file. Line 211 has an `import pdb; pdb.set_trace()` where it stops after the data is loaded in the variable `data`. You can then peruse the `data` variable, which should be a python dictionary. See external tutorials about python dictionaries if you are unfamiliar with the data structure.
+
 # Loading Data
 To load data the file that needs to be either imported or called is `load_h5_dataset.py`. The file has a few specific functions, but the one that is called to load the data is `load_data`.
 
