@@ -11,5 +11,8 @@ This package has custom files to allow for easier recording of rosbag files prog
 ## Rosbag to HDF5
 Once a bag file is saved (or several), this tutorial walks through how to convert the rosbag files into hdf5 format: [Converting Data](Converting Data)
 
+## Loading HDF5 into pytables
+One we have a converted HDF5 file, this tutorial shows how to load the data into a python dictionary [Load Data](Load Data)
+
 ## Kinectv2 Point Cloud playback
 Unrelated but super useful, how to record and convert recorded depth data from the kinect v2 into point cloud information can be found in this tutorial: [Kinect2 Playback](Kinect2 Playback)
