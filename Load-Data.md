@@ -6,9 +6,10 @@ Warning: the functions if not called properly will try to load the entire hdf5 f
 # Loading Data
 To load data the file that needs to be either imported or called is `load_h5_dataset.py`. The file has a few specific functions, but the one that is called to load the data is `load_data`.
 
-`load_data` takes several arguments: 
-    def load_data(input_filename, output_filename, save_to_file, directories=None, max_level=None):
+- `load_data` takes several arguments: 
 
-`input_filename` is the hdf5 file and it expects the full path to the filename and that the filename ends in `.h5`
-`output_filename` is an optional value that will write to a `.pkl` file the data that has been loaded in python dictionary format. Unfortunately, this value needs to be set to something for the function to run, even if not saving. So giving an empty string is perfectly fine
-`save_to_file: expects a boolean flag that to write the output pkl file. True will write, False will not. Required
+    `def load_data(input_filename, output_filename, save_to_file, directories=None, max_level=None)`
+
+- `input_filename` is the hdf5 file and it expects the full path to the filename and that the filename ends in `.h5`
+- `output_filename` is an optional value that will write to a `.pkl` file the data that has been loaded in python dictionary format. Unfortunately, this value needs to be set to something for the function to run, even if not saving. So giving an empty string is perfectly fine
+- `save_to_file`: expects a boolean flag that to write the output pkl file. True will write, False will not. Required
