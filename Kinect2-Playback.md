@@ -36,7 +36,7 @@ The `\tf` topic is necessary because the point clouds needs to know the relative
 For more details see the basic tutorial
 
 ## Playing back the data
-The basic tutorial covers this pretty well, however, it calls the launch files specific to openni and is not off the bat compatible with `iai_kinect2`. For more details on the components necessary (sim flags, etc.) please see the original tutorial. Below is the raw roslaunch file that is necessary to playback the recorded bag file assuming the topics listed above in this tutorial
+The basic tutorial covers this pretty well, however, it calls the launch files specific to openni and is not off the bat compatible with `iai_kinect2`. For more details on the components necessary (sim flags, etc.) please see the original tutorial. Below is the raw roslaunch file that is necessary to playback the recorded bag file assuming the topics listed above in this tutorial. Also, don't forget that when playing back the bag file to use the `--clock` flag.
 
     <?xml version="1.0"?>
     <launch>
