@@ -1,13 +1,13 @@
 # Background
-This tutorial is mostly to add some additional information for recording point cloud data from the kinect v2. The original [tutorial](http://wiki.ros.org/openni_launch/Tutorials/BagRecordingPlayback) covers most of the crucial information. Specifically, this tutorial uses the [iai_kinect2] (https://github.com/code-iai/iai_kinect2) to connect with the actual hardware and record data. 
+This tutorial is mostly to add some additional information for recording point cloud data from the kinect v2. The original [tutorial](http://wiki.ros.org/openni_launch/Tutorials/BagRecordingPlayback) covers most of the crucial information. Specifically, this tutorial uses the [iai_kinect2](https://github.com/code-iai/iai_kinect2) package to connect with the actual hardware and record data. 
 
 # Required components
-- [rosbag] (http://wiki.ros.org/rosbag)
-- [kinect v2] (http://www.xbox.com/en-US/xbox-one/accessories/kinect)
-- [iai_kinect2] (https://github.com/code-iai/iai_kinect2)
+- [rosbag](http://wiki.ros.org/rosbag)
+- [kinect v2](http://www.xbox.com/en-US/xbox-one/accessories/kinect)
+- [iai_kinect2](https://github.com/code-iai/iai_kinect2)
 
 # Kinect v2
-The main differences between the previous tutorial and the kinect v2 using the `iai_kinect2` [package] (https://github.com/code-iai/iai_kinect2) are the topics that are recorded and the launch files called when playing back. However, the underlying package for both remains the same [depth_image_proc] (http://wiki.ros.org/depth_image_proc). This package can take in depth images and generate point clouds (as well as a plethora of other functionalities)
+The main differences between the previous tutorial and the kinect v2 using the `iai_kinect2` [package](https://github.com/code-iai/iai_kinect2) are the topics that are recorded and the launch files called when playing back. However, the underlying package for both remains the same [depth_image_proc](http://wiki.ros.org/depth_image_proc). This package can take in depth images and generate point clouds (as well as a plethora of other functionalities)
 
 # Recording
 As the prior [tutorial](http://wiki.ros.org/openni_launch/Tutorials/BagRecordingPlayback) indicates, recording the actual point cloud is extremely inefficient. It is currently not possible to record the raw point cloud at the full speed (30Hz) due to disk write speeds. As a result we record the depth map and information about the camera and regenerate the point clouds using this data.
